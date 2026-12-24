@@ -53,13 +53,25 @@ export async function apiRequest<T>(
 ): Promise<T> {
   const method = (options.method ?? 'GET').toUpperCase();
 
-  // Short-circuit immediately if backend was already detected offline
-  if (path !== '/health' && Date.now() < backendOfflineUntil) {
-    throw new ApiError(503, 'BACKEND_OFFLINE', 'Backend API is offline.');
+  // Detect misconfigured localhost API URL when deployed on Vercel/production
+  if (
+    typeof window !== 'undefined' &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1' &&
+    API_BASE_URL.includes('localhost')
+  ) {
+    throw new ApiError(
+      503,
+      'API_URL_MISCONFIGURED',
+      'VITE_API_URL is not configured for production (still pointing to localhost). Add VITE_API_URL in Vercel Environment Variables and redeploy.'
+    );
   }
 
-  // Probe once before fanning out parallel GET requests
-  if (method === 'GET' && path !== '/health') {
+  // Only short-circuit background GETs (never block explicit user auth/write actions)
+  if (method === 'GET' && path !== '/health' && path !== '/auth/me') {
+    if (Date.now() < backendOfflineUntil) {
+      throw new ApiError(503, 'BACKEND_OFFLINE', 'Backend API is offline.');
+    }
     const reachable = await ensureBackendReachable();
     if (!reachable) {
       throw new ApiError(503, 'BACKEND_OFFLINE', 'Backend API is offline.');

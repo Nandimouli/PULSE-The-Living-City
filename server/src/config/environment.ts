@@ -1,11 +1,16 @@
 import dotenv from 'dotenv';
 import { z } from 'zod';
 
-dotenv.config();
+if (!process.env.VITEST) {
+  dotenv.config();
+}
 
 const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(5000),
-  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  NODE_ENV: z.preprocess(
+    (v) => (typeof v === 'string' ? v.trim().toLowerCase() : v),
+    z.enum(['development', 'test', 'production']).default('development')
+  ),
   FRONTEND_URL: z.string().default('http://localhost:5173'),
   DATABASE_URL: z.string().optional(),
   SUPABASE_URL: z.string().optional(),

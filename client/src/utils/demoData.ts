@@ -1,0 +1,306 @@
+import type {
+  CommunityMission,
+  DemoReportStep,
+  IntelligenceMetric,
+  NavItem,
+  NeighborhoodDemo,
+  PulseFeature,
+  TimeMachineEra,
+} from '../types/pulse';
+
+export const NAV_ITEMS: NavItem[] = [
+  { id: 'discover', label: 'Discover', href: '#discover' },
+  { id: 'live-city', label: 'Live City', href: '#live-city' },
+  { id: 'intelligence', label: 'Intelligence', href: '#intelligence' },
+  { id: 'time-machine', label: 'Time Machine', href: '#time-machine' },
+  { id: 'community', label: 'Community', href: '#community' },
+  { id: 'missions', label: 'Missions', href: '#missions' },
+];
+
+export const VIZAG_NEIGHBORHOODS: NeighborhoodDemo[] = [
+  {
+    id: 'rk-beach',
+    name: 'RK Beach',
+    zone: 'Coastal Corridor',
+    coordinates: '17.7143° N, 83.3237° E',
+    healthScore: 84,
+    activeReports: 6,
+    resolvedReports: 31,
+    aqiLabel: 'Good',
+    aqiValue: 42,
+    dominantSignal: 'Coastal Lighting & Promenade Care',
+    tone: 'cyan',
+    summary: 'High evening footfall with active citizen streetlight and promenade cleanliness reports.',
+  },
+  {
+    id: 'mvp-colony',
+    name: 'MVP Colony',
+    zone: 'Residential Core',
+    coordinates: '17.7413° N, 83.3344° E',
+    healthScore: 79,
+    activeReports: 11,
+    resolvedReports: 44,
+    aqiLabel: 'Moderate',
+    aqiValue: 58,
+    dominantSignal: 'Drainage & Road Surface',
+    tone: 'violet',
+    summary: 'Dense residential sectors with high community verification speed and rapid upvoting.',
+  },
+  {
+    id: 'gajuwaka',
+    name: 'Gajuwaka',
+    zone: 'Industrial & Transit Hub',
+    coordinates: '17.6905° N, 83.2096° E',
+    healthScore: 68,
+    activeReports: 19,
+    resolvedReports: 27,
+    aqiLabel: 'Moderate',
+    aqiValue: 86,
+    dominantSignal: 'Air Quality & Junction Congestion',
+    tone: 'coral',
+    summary: 'Key transit corridor prioritized for air quality monitoring and road safety alerts.',
+  },
+  {
+    id: 'madhurawada',
+    name: 'Madhurawada',
+    zone: 'IT & Growth Belt',
+    coordinates: '17.8228° N, 83.3474° E',
+    healthScore: 82,
+    activeReports: 8,
+    resolvedReports: 29,
+    aqiLabel: 'Good',
+    aqiValue: 46,
+    dominantSignal: 'Streetlight & Waste Collection',
+    tone: 'green',
+    summary: 'Expanding northern corridor with strong student and tech-community participation.',
+  },
+  {
+    id: 'nad-junction',
+    name: 'NAD Junction',
+    zone: 'Central Interchange',
+    coordinates: '17.7447° N, 83.2319° E',
+    healthScore: 72,
+    activeReports: 14,
+    resolvedReports: 38,
+    aqiLabel: 'Moderate',
+    aqiValue: 74,
+    dominantSignal: 'Traffic Flow & Pedestrian Crossings',
+    tone: 'amber',
+    summary: 'Major multi-tier junction tracked for pedestrian safety and monsoon waterlogging.',
+  },
+];
+
+export const INTELLIGENCE_METRICS: IntelligenceMetric[] = [
+  {
+    id: 'health-index',
+    title: 'City Health Index',
+    value: '78.4',
+    unit: '/ 100',
+    subtitle: 'Composite demo score across 5 Vizag corridors',
+    trend: '+3.2% vs last cycle (Demo)',
+    tone: 'cyan',
+    iconName: 'activity',
+  },
+  {
+    id: 'weather',
+    title: 'Weather Conditions',
+    value: '29°C',
+    unit: 'Coastal Breeze',
+    subtitle: 'Humidity 71% · Wind 14 km/h ESE',
+    trend: 'Clear coastal visibility (Demo)',
+    tone: 'violet',
+    iconName: 'cloud',
+  },
+  {
+    id: 'air-quality',
+    title: 'Air Quality (AQI)',
+    value: '54',
+    unit: 'Moderate',
+    subtitle: 'PM2.5: 18 µg/m³ · Coastal dispersion active',
+    trend: 'Within acceptable band (Demo)',
+    tone: 'green',
+    iconName: 'wind',
+  },
+  {
+    id: 'active-reports',
+    title: 'Active Civic Reports',
+    value: '58',
+    unit: 'Open',
+    subtitle: '14 critical · 26 verified · 18 in progress',
+    trend: '169 resolved in demo dataset',
+    tone: 'coral',
+    iconName: 'alert',
+  },
+  {
+    id: 'participation',
+    title: 'Community Participation',
+    value: '1,420',
+    unit: 'Citizens',
+    subtitle: 'Upvotes, verifications & photo reports',
+    trend: '+18% engagement (Demo)',
+    tone: 'cyan',
+    iconName: 'users',
+  },
+];
+
+export const PULSE_FEATURES: PulseFeature[] = [
+  {
+    id: 'explorer',
+    title: 'Living City Explorer',
+    tagline: 'Spatial 2D/3D Visakhapatnam',
+    description:
+      'Navigate neighborhoods from RK Beach to Gajuwaka with layered civic signals, glowing pulse pillars, and terrain-aware context.',
+    phaseTag: 'Phase 3 Map & 3D',
+    tone: 'cyan',
+    iconName: 'compass',
+  },
+  {
+    id: 'radar',
+    title: 'Pulse Radar',
+    tagline: 'Real-Time Civic Telemetry',
+    description:
+      'Track incoming reports, verification status transitions, and community upvotes live as citizens interact across the city.',
+    phaseTag: 'Phase 5 Realtime',
+    tone: 'violet',
+    iconName: 'radar',
+  },
+  {
+    id: 'snap-report',
+    title: 'Snap & Report',
+    tagline: '60-Second Geo-Tagged Filing',
+    description:
+      'Capture photo evidence, auto-detect nearby duplicate reports within 100m, and submit structured civic issues effortlessly.',
+    phaseTag: 'Phase 4–5 Core',
+    tone: 'coral',
+    iconName: 'camera',
+  },
+  {
+    id: 'time-machine',
+    title: 'City Time Machine',
+    tagline: 'Urban Evolution & Recovery',
+    description:
+      'Scrub across historical snapshots to see how hotspots respond after community action and infrastructure improvements.',
+    phaseTag: 'Phase 6 Intelligence',
+    tone: 'amber',
+    iconName: 'clock',
+  },
+  {
+    id: 'missions',
+    title: 'Community Missions',
+    tagline: 'Collective Neighborhood Drives',
+    description:
+      'Join focused local sprints—coastal cleanups, streetlight audits, and monsoon drain checks—with transparent progress.',
+    phaseTag: 'Phase 5–6 Community',
+    tone: 'green',
+    iconName: 'flag',
+  },
+  {
+    id: 'ai-assist',
+    title: 'AI-Assisted Reporting',
+    tagline: 'Smart Categorization & Triage',
+    description:
+      'Automatically suggest issue categories, severity levels, and concise titles from citizen descriptions to reduce friction.',
+    phaseTag: 'Phase 6 Smart Layer',
+    tone: 'violet',
+    iconName: 'sparkles',
+  },
+];
+
+export const TIME_MACHINE_ERAS: TimeMachineEra[] = [
+  {
+    year: '2024',
+    label: 'Fragmented Signals',
+    headline: 'Scattered Grievance Channels',
+    description:
+      'Civic issues were reported across disconnected forms with minimal spatial visibility or neighborhood-level feedback.',
+    metrics: [
+      { label: 'Spatial Visibility', value: 'Low' },
+      { label: 'Duplicate Detection', value: 'Manual' },
+      { label: 'Citizen Loop', value: 'Closed' },
+    ],
+  },
+  {
+    year: '2025',
+    label: 'Pilot Mapping',
+    headline: 'Geo-Tagged Community Awareness',
+    description:
+      'Early spatial clustering across Visakhapatnam corridors revealed repeatable monsoon, lighting, and traffic hotspots.',
+    metrics: [
+      { label: 'Corridors Mapped', value: '5 Zones' },
+      { label: 'Photo Evidence', value: 'Structured' },
+      { label: 'Verification', value: 'Community' },
+    ],
+  },
+  {
+    year: '2026',
+    label: 'PULSE Living City',
+    headline: 'Real-Time Civic Intelligence',
+    description:
+      'Unified 2D/3D exploration, live community upvoting, and transparent moderation turn urban data into a shared civic heartbeat.',
+    metrics: [
+      { label: 'Interface', value: '2D + 3D' },
+      { label: 'Updates', value: 'Realtime' },
+      { label: 'Participation', value: 'Open' },
+    ],
+  },
+];
+
+export const COMMUNITY_MISSIONS: CommunityMission[] = [
+  {
+    id: 'mission-1',
+    title: 'RK Beach Illumination Audit',
+    neighborhood: 'RK Beach · Coastal Corridor',
+    participants: 64,
+    progress: 78,
+    rewardTag: 'Coastal Guardian',
+    tone: 'cyan',
+  },
+  {
+    id: 'mission-2',
+    title: 'Pre-Monsoon Drain Watch',
+    neighborhood: 'MVP Colony & NAD Junction',
+    participants: 92,
+    progress: 62,
+    rewardTag: 'Monsoon Ready',
+    tone: 'violet',
+  },
+  {
+    id: 'mission-3',
+    title: 'Green Corridor Air Check',
+    neighborhood: 'Gajuwaka & Madhurawada',
+    participants: 48,
+    progress: 85,
+    rewardTag: 'Clean Air Ally',
+    tone: 'green',
+  },
+];
+
+export const DEMO_REPORTS: DemoReportStep[] = [
+  {
+    id: 'rep-1',
+    title: 'LED Streetlight Outage Near Kali Temple',
+    category: 'Lighting',
+    location: 'RK Beach Road',
+    status: 'verified',
+    upvotes: 34,
+    timestamp: 'Demo · 18m ago',
+  },
+  {
+    id: 'rep-2',
+    title: 'Stormwater Drain Grate Blocked',
+    category: 'Water & Drainage',
+    location: 'MVP Sector 4',
+    status: 'in_progress',
+    upvotes: 51,
+    timestamp: 'Demo · 2h ago',
+  },
+  {
+    id: 'rep-3',
+    title: 'Pedestrian Crosswalk Signal Timing Issue',
+    category: 'Traffic',
+    location: 'NAD Junction',
+    status: 'pending',
+    upvotes: 19,
+    timestamp: 'Demo · 4h ago',
+  },
+];

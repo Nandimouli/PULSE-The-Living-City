@@ -1,0 +1,27 @@
+-- ============================================================================
+-- DEVELOPMENT ONLY SEED: Clearly Labeled Demonstration Civic Reports
+-- WARNING: NEVER run this file in a production environment.
+-- Requires an existing auth.users + profiles row with id = '00000000-0000-0000-0000-000000000001'
+-- or replace :demo_user_id with a real test user UUID.
+-- ============================================================================
+
+-- Example usage in local/staging dev after creating a test user in Supabase Auth:
+-- INSERT INTO public.civic_reports (
+--   report_code, user_id, neighborhood_id, title, description, category,
+--   location, latitude, longitude, status, priority, visibility
+-- )
+-- SELECT
+--   'PULSE-DEMO-001',
+--   '<TEST_USER_UUID>'::uuid,
+--   n.id,
+--   '[DEMO] Promenade LED Pole Outage',
+--   'Development seed record for testing PostGIS queries and MapLibre clustering.',
+--   'lighting',
+--   ST_SetSRID(ST_MakePoint(83.3228, 17.7138), 4326)::geography,
+--   17.7138,
+--   83.3228,
+--   'Verified',
+--   'medium',
+--   'public'
+-- FROM public.neighborhoods n WHERE n.slug = 'rk-beach'
+-- ON CONFLICT (report_code) DO NOTHING;

@@ -65,8 +65,11 @@ export function useAuth() {
   const register = useCallback(
     async (email: string, password: string, fullName: string) => {
       setError(null);
-      await signUpWithEmail(email, password, fullName);
-      await refreshUser();
+      const data = await signUpWithEmail(email, password, fullName);
+      if (data.session) {
+        await refreshUser();
+      }
+      return { needsEmailConfirmation: !data.session };
     },
     [refreshUser]
   );

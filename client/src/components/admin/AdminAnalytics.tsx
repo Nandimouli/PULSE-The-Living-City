@@ -6,6 +6,19 @@ export function AdminAnalytics() {
   const [days, setDays] = useState(30);
   const [data, setData] = useState<Awaited<ReturnType<typeof fetchAdminAnalytics>> | null>(null);
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    setLoading(true);
+    setErrorMsg(null);
+    fetchAdminAnalytics(days)
+      .then(setData)
+      .catch((err) => {
+        setData(null);
+        setErrorMsg(err instanceof Error ? err.message : 'Unable to load analytics.');
+      })
+      .finally(() => setLoading(false));
+  }, [days]);
 
   useEffect(() => {
     setLoading(true);
@@ -46,8 +59,8 @@ export function AdminAnalytics() {
       {loading ? (
         <p className="text-xs text-[#94A3B8]">Loading analytics...</p>
       ) : !data ? (
-        <GlassCard interactive={false} className="p-6 text-xs text-[#94A3B8]">
-          Analytics unavailable (database offline).
+        <GlassCard interactive={false} className="p-6 text-xs text-[#FF4D6D]">
+          {errorMsg ?? 'Analytics unavailable.'}
         </GlassCard>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">

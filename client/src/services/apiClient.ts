@@ -29,7 +29,7 @@ async function ensureBackendReachable(): Promise<boolean> {
     healthProbePromise = fetch(`${API_BASE_URL}/health`, { method: 'GET' })
       .then((res) => res.ok)
       .catch(() => {
-        backendOfflineUntil = Date.now() + 60_000;
+        backendOfflineUntil = Date.now() + 10_000;
         return false;
       })
       .finally(() => {
@@ -88,7 +88,7 @@ export async function apiRequest<T>(
         headers,
       });
     } catch {
-      backendOfflineUntil = Date.now() + 60_000;
+      backendOfflineUntil = Date.now() + 10_000;
       throw new ApiError(503, 'BACKEND_OFFLINE', 'Backend API is offline.');
     }
 

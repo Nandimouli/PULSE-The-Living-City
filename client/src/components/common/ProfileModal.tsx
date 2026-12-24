@@ -18,6 +18,7 @@ export function ProfileModal({ open, onClose }: ProfileModalProps) {
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
+  const [authSuccess, setAuthSuccess] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -33,15 +34,28 @@ export function ProfileModal({ open, onClose }: ProfileModalProps) {
     e.preventDefault();
     setSubmitting(true);
     setAuthError(null);
+    setAuthSuccess(null);
     try {
       if (mode === 'login') {
         await login(email, password);
       } else {
-        await register(email, password, fullName);
+        const res = await register(email, password, fullName);
+        if (res.needsEmailConfirmation) {
+          setAuthSuccess(
+            'Account created! Check your email to confirm, or turn OFF "Confirm email" in Supabase Auth → Providers → Email for instant login.'
+          );
+        }
       }
       setPassword('');
     } catch (err) {
-      setAuthError(err instanceof Error ? err.message : 'Authentication failed.');
+      const msg = err instanceof Error ? err.message : 'Authentication failed.';
+      if (msg.toLowerCase().includes('rate limit')) {
+        setAuthError(
+          'Supabase email rate limit reached (2 emails/hour on default SMTP). Turn OFF "Confirm email" in Supabase → Authentication → Providers → Email, or wait a few minutes.'
+        );
+      } else {
+        setAuthError(msg);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -151,6 +165,12 @@ export function ProfileModal({ open, onClose }: ProfileModalProps) {
                 {(authError || error) && (
                   <p role="alert" className="text-xs text-[#FF4D6D]">
                     {authError || error}
+                  </p>
+                )}
+
+                {authSuccess && (
+                  <p role="status" className="text-xs text-[#10B981]">
+                    {authSuccess}
                   </p>
                 )}
 

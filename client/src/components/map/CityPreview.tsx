@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useMemo, useState } from 'react';
-import { Box, Layers } from 'lucide-react';
+import { Box, Layers, Maximize2 } from 'lucide-react';
 import type {
   DemoCivicMarker,
   IssueCategory,
@@ -24,7 +24,11 @@ const CityScene = lazy(() =>
   import('../city3d/CityScene').then((m) => ({ default: m.CityScene }))
 );
 
-export function CityPreview() {
+interface CityPreviewProps {
+  onOpenDigitalTwin?: () => void;
+}
+
+export function CityPreview({ onOpenDigitalTwin }: CityPreviewProps) {
   const { neighborhoods } = useNeighborhoods();
   const { reports: allReports, isDemoFallback, loading: reportsLoading, reload } = useReports();
   useRealtimeReports(reload);
@@ -117,6 +121,16 @@ export function CityPreview() {
                   ? 'DB Offline (0 Live Reports)'
                   : 'Connected to Live API'}
             </span>
+            {onOpenDigitalTwin && (
+              <button
+                type="button"
+                onClick={onOpenDigitalTwin}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8B5CF6]/20 border border-[#8B5CF6]/45 text-[#F8FAFC] hover:bg-[#8B5CF6]/35 transition-colors cursor-pointer"
+              >
+                <Maximize2 className="w-3 h-3 text-[#00F0FF]" aria-hidden="true" />
+                <span>Full-Screen Digital Twin</span>
+              </button>
+            )}
           </div>
 
           <div

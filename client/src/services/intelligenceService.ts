@@ -141,8 +141,44 @@ export async function fetchRadarTelemetry() {
 export async function fetchTimeMachineSnapshots() {
   return apiRequest<{
     databaseConnected: boolean;
-    snapshots: { date: string; total_reports: number; resolved_reports: number }[];
+    snapshots: {
+      date: string;
+      total_reports: number;
+      resolved_reports: number;
+      unresolved_reports?: number;
+    }[];
   }>('/time-machine/snapshots');
+}
+
+export interface TimeMachineDateState {
+  databaseConnected: boolean;
+  date: string;
+  summary: {
+    totalReports: number;
+    resolvedReports: number;
+    unresolvedReports: number;
+    resolutionRatePct: number;
+  } | null;
+  reports: {
+    id: string;
+    reportCode: string;
+    title: string;
+    category: string;
+    historicalStatus: 'resolved' | 'active';
+    currentStatus: string;
+    neighborhoodName: string;
+    neighborhoodSlug: string;
+    lat: number;
+    lng: number;
+    createdAt: string;
+    hasPhoto: boolean;
+  }[];
+}
+
+export async function fetchTimeMachineState(date: string, neighborhood?: string) {
+  const qs = new URLSearchParams({ date });
+  if (neighborhood && neighborhood !== 'all') qs.set('neighborhood', neighborhood);
+  return apiRequest<TimeMachineDateState>(`/time-machine/state?${qs.toString()}`);
 }
 
 export async function runScenarioSimulation(payload: {

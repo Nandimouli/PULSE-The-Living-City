@@ -1,8 +1,13 @@
 import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import * as aiController from '../controllers/aiController.js';
+import { optionalAuthenticate } from '../middleware/authenticate.js';
 import { validate } from '../middleware/validate.js';
-import { aiCategorizeSchema, aiDuplicatesSchema } from '../validators/intelligenceValidator.js';
+import {
+  aiAssistantSchema,
+  aiCategorizeSchema,
+  aiDuplicatesSchema,
+} from '../validators/intelligenceValidator.js';
 
 const router = Router();
 
@@ -18,5 +23,6 @@ router.use(aiLimiter);
 router.post('/categorize', validate(aiCategorizeSchema), aiController.categorize);
 router.post('/improve-description', validate(aiCategorizeSchema), aiController.improveDescription);
 router.post('/find-duplicates', validate(aiDuplicatesSchema), aiController.findDuplicates);
+router.post('/assistant', optionalAuthenticate, validate(aiAssistantSchema), aiController.askAssistant);
 
 export default router;

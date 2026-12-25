@@ -13,6 +13,21 @@ export async function getSnapshots(_req: Request, res: Response, next: NextFunct
   }
 }
 
+export async function getDateState(req: Request, res: Response, next: NextFunction) {
+  try {
+    const dateStr =
+      typeof req.query.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(req.query.date)
+        ? req.query.date
+        : new Date().toISOString().slice(0, 10);
+    const neighborhood =
+      typeof req.query.neighborhood === 'string' ? req.query.neighborhood : undefined;
+    const data = await timeMachineService.getTimeMachineStateByDate(dateStr, neighborhood);
+    return sendSuccess(res, data);
+  } catch (err) {
+    return next(err);
+  }
+}
+
 export async function simulate(req: Request, res: Response, next: NextFunction) {
   try {
     const result = timeMachineService.runDeterministicSimulation({

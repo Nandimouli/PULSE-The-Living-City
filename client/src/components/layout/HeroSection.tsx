@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ArrowDown, Camera, Compass, PlayCircle, Sparkles } from 'lucide-react';
+import { ArrowDown, Box, Camera, Compass, PlayCircle, Sparkles } from 'lucide-react';
 import { PulseButton } from '../common/PulseButton';
 import { PulseBackdrop } from '../three/PulseBackdrop';
 
@@ -8,12 +8,14 @@ interface HeroSectionProps {
   onStartTour?: () => void;
   onOpenReport?: () => void;
   onOpenPilotDemo?: () => void;
+  onOpenDigitalTwin?: () => void;
 }
 
 export function HeroSection({
   onStartTour,
   onOpenReport,
   onOpenPilotDemo,
+  onOpenDigitalTwin,
 }: HeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
 
@@ -86,6 +88,13 @@ export function HeroSection({
             <Compass className="w-5 h-5" aria-hidden="true" />
             <span>Explore Live Map</span>
           </PulseButton>
+
+          {onOpenDigitalTwin && (
+            <PulseButton variant="secondary" size="lg" onClick={onOpenDigitalTwin}>
+              <Box className="w-4 h-4 text-[#00F0FF]" aria-hidden="true" />
+              <span>3D Digital Twin</span>
+            </PulseButton>
+          )}
 
           {onStartTour && (
             <PulseButton variant="secondary" size="lg" onClick={onStartTour}>

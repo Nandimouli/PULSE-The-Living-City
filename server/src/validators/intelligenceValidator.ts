@@ -27,3 +27,9 @@ export const aiDuplicatesSchema = z.object({
     title: z.string().trim().max(160).default(''),
   }),
 });
+
+export const aiAssistantSchema = z.object({
+  body: z.object({
+    query: z.string().trim().min(2).max(500),
+  }),
+});

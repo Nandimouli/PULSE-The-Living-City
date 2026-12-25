@@ -1,5 +1,9 @@
 import { CityTimeMachine } from '../timemachine/CityTimeMachine';
 
-export function TimeMachineSection() {
-  return <CityTimeMachine />;
+interface TimeMachineSectionProps {
+  onOpenSimulator?: () => void;
+}
+
+export function TimeMachineSection({ onOpenSimulator }: TimeMachineSectionProps) {
+  return <CityTimeMachine onOpenSimulator={onOpenSimulator} />;
 }

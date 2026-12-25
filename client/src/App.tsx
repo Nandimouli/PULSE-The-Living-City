@@ -13,6 +13,12 @@ const GuidedCityTour = lazy(() =>
 const PilotDemoPage = lazy(() =>
   import('./pages/PilotDemoPage').then((m) => ({ default: m.PilotDemoPage }))
 );
+const DigitalTwinPage = lazy(() =>
+  import('./pages/DigitalTwinPage').then((m) => ({ default: m.DigitalTwinPage }))
+);
+const WhatIfSimulatorPage = lazy(() =>
+  import('./pages/WhatIfSimulatorPage').then((m) => ({ default: m.WhatIfSimulatorPage }))
+);
 
 export function App() {
   const [route, setRoute] = useState<string>(() => window.location.pathname);
@@ -67,6 +73,26 @@ export function App() {
               }
             >
               <PilotDemoPage onExit={() => navigate('/')} />
+            </Suspense>
+          ) : route.startsWith('/digital-twin') ? (
+            <Suspense
+              fallback={
+                <div className="min-h-screen bg-[#040711] text-[#00F0FF] flex items-center justify-center font-mono-telemetry text-sm">
+                  Initializing Live City Digital Twin...
+                </div>
+              }
+            >
+              <DigitalTwinPage onExit={() => navigate('/')} />
+            </Suspense>
+          ) : route.startsWith('/simulator') ? (
+            <Suspense
+              fallback={
+                <div className="min-h-screen bg-[#040711] text-[#00F0FF] flex items-center justify-center font-mono-telemetry text-sm">
+                  Loading What If City Simulator...
+                </div>
+              }
+            >
+              <WhatIfSimulatorPage onExit={() => navigate('/')} />
             </Suspense>
           ) : (
             <LandingPage onNavigate={navigate} />

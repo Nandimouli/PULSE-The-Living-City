@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LoadingAnimation } from '../components/common/LoadingAnimation';
+import { AiCityAssistant } from '../components/assistant/AiCityAssistant';
 import { ProfileModal } from '../components/common/ProfileModal';
 import { ReportModal } from '../components/common/ReportModal';
 import { ScrollProgress } from '../components/common/ScrollProgress';
@@ -71,14 +72,15 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
           onStartTour={() => onNavigate?.('/city-tour')}
           onOpenReport={() => setReportOpen(true)}
           onOpenPilotDemo={() => onNavigate?.('/pilot')}
+          onOpenDigitalTwin={() => onNavigate?.('/digital-twin')}
         />
         <LiveActivityTicker />
         <CityHeartbeatMonitor />
-        <CityPreview />
+        <CityPreview onOpenDigitalTwin={() => onNavigate?.('/digital-twin')} />
         <ExploreVizagSection />
         <AboutSection />
         <IntelligenceSection />
-        <TimeMachineSection />
+        <TimeMachineSection onOpenSimulator={() => onNavigate?.('/simulator')} />
         <BeforeAfterShowcase />
         <ReportPreview
           onOpenReportModal={() => setReportOpen(true)}
@@ -106,6 +108,17 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
         reportId={selectedReportId}
         onClose={() => setSelectedReportId(null)}
         onRequireAuth={() => setProfileOpen(true)}
+      />
+
+      <AiCityAssistant
+        onSelectReport={(id) => setSelectedReportId(id)}
+        onSelectLocation={(loc) => {
+          if (loc.reportId) {
+            setSelectedReportId(loc.reportId);
+          } else {
+            document.getElementById('live-city')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }}
       />
     </div>
   );

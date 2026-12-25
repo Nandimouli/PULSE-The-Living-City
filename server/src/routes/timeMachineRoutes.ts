@@ -8,6 +8,7 @@ import { reportIdParamSchema } from '../validators/reportValidator.js';
 const router = Router();
 
 router.get('/snapshots', timeMachineController.getSnapshots);
+router.get('/state', timeMachineController.getDateState);
 router.post(
   '/simulate',
   optionalAuthenticate,
